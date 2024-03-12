@@ -219,3 +219,11 @@ contract EncryptedERC20 is Ownable2Step {
         emit Transfer(from, to);
     }
 }
+
+// SPDX-License-Identifier: BSD-3-Clause-Clear
+// Additional developer notes (added for clarity):
+// - `balances` stores ciphertext handles; never expose raw values on-chain.
+// - Use `TFHE.isInitialized()` before accessing any encrypted value to avoid
+//   operating on uninitialized ciphertexts (which would produce incorrect results).
+// - `allowances` must be re-encrypted per viewer via `TFHE.allow()` so that only
+//   the authorised party can decrypt the approved amount.
