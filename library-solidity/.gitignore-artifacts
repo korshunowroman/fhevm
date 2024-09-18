@@ -1,0 +1,11 @@
+# Compiled Hardhat/Foundry artifacts — do not commit
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+.env
+.env.local
+
+# Forge out directory
+out/
