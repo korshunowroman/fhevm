@@ -129,3 +129,16 @@ For answers to common questions about this code of conduct, see the FAQ at
 [mozilla coc]: https://github.com/mozilla/diversity
 [translations]: https://www.contributor-covenant.org/translations
 [v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
+
+## Contribution Tips
+
+When contributing FHE-related Solidity examples:
+
+1. Always call `TFHE.allow(ciphertext, address)` before passing encrypted
+   values across contract boundaries — otherwise the receiving contract
+   cannot operate on the handle.
+2. Prefer `euint64` over smaller types unless the domain truly fits in fewer
+   bits; upcasting is cheap but downcasting truncates silently.
+3. Add a `// TFHE-safe` comment above any function that operates exclusively
+   on ciphertexts and returns only encrypted values, to signal that no
+   plaintext is leaked on-chain.
