@@ -22,3 +22,16 @@ Before deploying any FHE-enabled contract to mainnet, verify:
       `TFHE.isAllowed(handle, msg.sender)`.
 - [ ] Re-encryption keys are rotated if a KMS node key is suspected
       compromised (follow the KMS operator runbook).
+
+## Reporting a Vulnerability
+
+If you discover a security issue in fhevm, please **do not** open a public
+GitHub issue. Instead, send a report to security@zama.ai with:
+
+- A short description of the vulnerability
+- Steps to reproduce (proof-of-concept Solidity snippet if applicable)
+- Affected component (library-solidity / coprocessor / KMS / gateway)
+- Estimated severity (critical / high / medium / low)
+
+We aim to acknowledge all reports within 48 hours and provide a resolution
+timeline within 7 days for critical issues.
