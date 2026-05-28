@@ -27,3 +27,10 @@ const ciphertext = await instance.encrypt32(42);
 
 > **Tip:** Use `TFHE.isInitialized(handle)` in Solidity before performing
 > arithmetic on a freshly received ciphertext to guard against zero handles.
+## Troubleshooting
+
+| Error | Likely cause | Fix |
+|-------|-------------|-----|
+| `handle not allowed` | `TFHE.allow()` missing | Call `TFHE.allow(handle, recipient)` before passing ciphertext |
+| `decrypt returns 0` | Uninitialized handle | Guard with `TFHE.isInitialized(handle)` |
+| `gas estimation failed` | FHE op in view function | Move FHE logic to state-mutating function |
