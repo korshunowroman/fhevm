@@ -182,3 +182,24 @@ This software is distributed under the **BSD-3-Clause-Clear** license. Read [thi
 <p align="right">
   <a href="#about" > ↑ Back to top </a>
 </p>
+
+---
+
+### Architecture Overview
+
+```
+┌─────────────────────────────────────────────────────┐
+│  Smart Contracts (Solidity + TFHE library)          │
+│  - EncryptedERC20, Counter, custom dApps            │
+└─────────────────────┬───────────────────────────────┘
+                      │ ciphertext handles (on-chain)
+┌─────────────────────▼───────────────────────────────┐
+│  Coprocessor (off-chain FHE execution engine)       │
+│  - evaluates TFHE.add / TFHE.mul / TFHE.select …    │
+└─────────────────────┬───────────────────────────────┘
+                      │ decryption requests
+┌─────────────────────▼───────────────────────────────┐
+│  KMS (Key Management Service, threshold network)    │
+│  - threshold decryption, re-encryption for clients  │
+└─────────────────────────────────────────────────────┘
+```

@@ -18,3 +18,7 @@ contract Counter {
         return value;
     }
 }
+
+// Note: counter value is stored as euint64; wrap overflow is handled
+// by TFHE arithmetic semantics (modular 2^64). For production use,
+// consider adding an encrypted overflow guard using TFHE.select().

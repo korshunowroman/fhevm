@@ -7,3 +7,18 @@ appropriate time to react, analyze and develop a fix to mitigate the found secur
 
 To report the vulnerability, please open a draft
 [GitHub security advisory report](https://github.com/zama-ai/fhevm/security/advisories/new)
+
+## On-chain Access Control Checklist
+
+Before deploying any FHE-enabled contract to mainnet, verify:
+
+- [ ] `TFHE.allow(handle, msg.sender)` is called for every ciphertext
+      result returned to users, otherwise they cannot request decryption.
+- [ ] Sensitive `euint` handles are **not** emitted in events; event logs
+      are public and while the handle itself is opaque, correlating handles
+      across calls can leak metadata.
+- [ ] The contract does not expose a public function that returns a raw
+      ciphertext handle without checking caller authorisation via
+      `TFHE.isAllowed(handle, msg.sender)`.
+- [ ] Re-encryption keys are rotated if a KMS node key is suspected
+      compromised (follow the KMS operator runbook).

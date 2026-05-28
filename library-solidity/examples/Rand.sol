@@ -112,3 +112,9 @@ contract Rand {
         FHE.allowThis(value256);
     }
 }
+
+// Usage note (2025):
+// TFHE.randEuint64() generates a pseudorandom encrypted integer seeded by
+// the KMS threshold network. The result is only available after the
+// asynchronous decryption callback fires — do NOT use synchronous reads
+// on the returned handle before the callback completes.
